@@ -1,0 +1,129 @@
+{
+  "info": {
+    "name": "Organization Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "org-mgmt-collection"
+  },
+  "item": [
+    {
+      "name": "Create Organization",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organization_name\": \"acme\",\n  \"email\": \"admin@acme.com\",\n  \"password\": \"StrongPass123!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/org/create",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "org", "create"]
+        }
+      }
+    },
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@acme.com\",\n  \"password\": \"StrongPass123!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/admin/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "admin", "login"]
+        }
+      }
+    },
+    {
+      "name": "Get Organization",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/org/get?organization_name=acme",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "org", "get"],
+          "query": [
+            {
+              "key": "organization_name",
+              "value": "acme"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Organization",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organization_name\": \"acme-new\",\n  \"password\": \"NewPass123!\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/org/update",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "org", "update"]
+        }
+      }
+    },
+    {
+      "name": "Delete Organization",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organization_name\": \"acme-new\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/org/delete",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "org", "delete"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    }
+  ]
+}
+

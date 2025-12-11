@@ -1,0 +1,10 @@
+Client
+  |
+FastAPI routers (org, admin)
+  |
+Services (OrganizationService, AuthService)
+  |
+MongoDB master DB (organizations, admins)
+  |
+Per-tenant collections: org_<name>
+
